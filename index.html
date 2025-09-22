@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aneeza 💖</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Page Container */
+        .page-container {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            z-index: 1;
+        }
+        
+        .page-container.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        /* Text Styles */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+            animation: glow 2s infinite alternate;
+        }
+        
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 90%;
+        }
+        
+        /* Button Styles */
+        .next-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        /* Animations */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 105, 180, 1), 0 0 30px rgba(255, 20, 147, 0.8);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Background Elements */
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .fairy-light {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            animation: twinkle 3s infinite;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b6b;
+            z-index: 0;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px white;
+            z-index: 0;
+        }
+        
+        /* Page-specific styles */
+        #page1 {
+            background: linear-gradient(135deg, #8a2be2 0%, #ff69b4 100%);
+        }
+        
+        #page2 {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 100%);
+        }
+        
+        #page3 {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        }
+        
+        #page4 {
+            background: linear-gradient(135deg, #c31432 0%, #240b36 100%);
+        }
+        
+        #page5 {
+            background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+        }
+        
+        /* Countdown Timer */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 70px;
+        }
+        
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        /* Cake */
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 120px;
+            margin: 30px auto;
+        }
+        
+        .cake-base {
+            width: 200px;
+            height: 80px;
+            background: #f8c8dc;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+        
+        .cake-top {
+            width: 180px;
+            height: 40px;
+            background: #ffb6c1;
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+        }
+        
+        .candle {
+            width: 10px;
+            height: 30px;
+            background: #ffd700;
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        .flame {
+            width: 15px;
+            height: 20px;
+            background: #ff9500;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 0.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0% {
+                opacity: 0.8;
+                transform: translateX(-50%) scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+        
+        /* Photo Frame */
+        .photo-frame {
+            width: 250px;
+            height: 300px;
+            border: 10px solid #ffd700;
+            border-radius: 10px;
+            margin: 20px auto;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            overflow: hidden;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            p {
+                font-size: 1.2rem;
+            }
+            
+            .cake {
+                width: 150px;
+                height: 90px;
+            }
+            
+            .cake-base {
+                width: 150px;
+                height: 60px;
+            }
+            
+            .cake-top {
+                width: 135px;
+                height: 30px;
+                top: -15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-moment-583.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Page 1: Welcome -->
+    <div id="page1" class="page-container active">
+        <h1>🎉 Happy Birthday My Love ANEEZA 💖</h1>
+        <p>Welcome to your special day!</p>
+        <button class="next-btn" onclick="nextPage(1)">Next ➡️</button>
+    </div>
+    
+    <!-- Page 2: Birthday Date -->
+    <div id="page2" class="page-container">
+        <h1>On 23rd September, the world was blessed with YOU 🌎✨</h1>
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">0</div>
+                <div>Days</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">0</div>
+                <div>Hours</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">0</div>
+                <div>Minutes</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">0</div>
+                <div>Seconds</div>
+            </div>
+        </div>
+        <button class="next-btn" onclick="nextPage(2)">Next ➡️</button>
+    </div>
+    
+    <!-- Page 3: Sweet Birthday Wish -->
+    <div id="page3" class="page-container">
+        <h1>Sweet Birthday Wish</h1>
+        <p>"May your smile shine brighter than candles, and your happiness grow like the stars 🌟🎂"</p>
+        <div class="cake">
+            <div class="cake-base"></div>
+            <div class="cake-top"></div>
+            <div class="candle"></div>
+            <div class="flame"></div>
+        </div>
+        <button class="next-btn" onclick="nextPage(3)">Next ➡️</button>
+    </div>
+    
+    <!-- Page 4: Romantic Quote -->
+    <div id="page4" class="page-container">
+        <h1>Romantic Quote</h1>
+        <p>"You are not just my love, you are my whole world 💕🫂"</p>
+        <div style="font-size: 80px; margin: 20px 0; animation: pulse 2s infinite;">❤️</div>
+        <button class="next-btn" onclick="nextPage(4)">Next ➡️</button>
+    </div>
+    
+    <!-- Page 5: Final Surprise -->
+    <div id="page5" class="page-container">
+        <h1>🎆 Happy Birthday Once Again, My Aneeza 🎆</h1>
+        <p>Forever yours 💖</p>
+        <div class="photo-frame">
+            <img src="bd.jpeg" alt="Birthday Image">
+        </div>
+        <button class="next-btn" onclick="nextPage(5)">Restart 🔄</button>
+    </div>
+    
+    <script>
+        // Page navigation
+        let currentPage = 1;
+        const totalPages = 5;
+        
+        function nextPage(pageNum) {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            
+            if (pageNum === totalPages) {
+                currentPage = 1;
+            } else {
+                currentPage = pageNum + 1;
+            }
+            
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            
+            // Reset and create background elements for the new page
+            clearBackgroundElements();
+            createBackgroundElements(currentPage);
+        }
+        
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            let nextBirthday = new Date(now.getFullYear(), 8, 23); // September is month 8 (0-indexed)
+            
+            // If birthday has passed this year, set for next year
+            if (now > nextBirthday) {
+                nextBirthday.setFullYear(now.getFullYear() + 1);
+            }
+            
+            const diff = nextBirthday - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Background elements creation
+        function createBackgroundElements(page) {
+            const container = document.getElementById(`page${page}`);
+            
+            switch(page) {
+                case 1:
+                    createBalloons(container, 10);
+                    createFairyLights(container, 15);
+                    createHearts(container, 8, 'fall');
+                    createSparkles(container, 20);
+                    break;
+                case 2:
+                    createStars(container, 25);
+                    createSparkles(container, 15);
+                    break;
+                case 3:
+                    createHearts(container, 12, 'rise');
+                    createSparkles(container, 10);
+                    break;
+                case 4:
+                    createHearts(container, 6, 'fall');
+                    createPetals(container, 15);
+                    break;
+                case 5:
+                    createBalloons(container, 15);
+                    createFireworks(container, 5);
+                    createSparkles(container, 25);
+                    break;
+            }
+        }
+        
+        function createBalloons(container, count) {
+            const colors = ['#ff6b6b', '#ff8e8e', '#ffd700', '#6a11cb', '#2575fc'];
+            
+            for (let i = 0; i < count; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = `${Math.random() * 100}%`;
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animation = `float ${15 + Math.random() * 10}s linear infinite`;
+                balloon.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(balloon);
+            }
+        }
+        
+        function createFairyLights(container, count) {
+            for (let i = 0; i < count; i++) {
+                const light = document.createElement('div');
+                light.className = 'fairy-light';
+                light.style.left = `${Math.random() * 100}%`;
+                light.style.top = `${Math.random() * 100}%`;
+                light.style.animationDelay = `${Math.random() * 3}s`;
+                container.appendChild(light);
+            }
+        }
+        
+        function createHearts(container, count, animationType) {
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = `${Math.random() * 100}%`;
+                
+                if (animationType === 'fall') {
+                    heart.style.animation = `fall ${8 + Math.random() * 7}s linear infinite`;
+                    heart.style.top = '-50px';
+                } else {
+                    heart.style.animation = `float ${10 + Math.random() * 10}s linear infinite`;
+                    heart.style.bottom = '-50px';
+                }
+                
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.fontSize = `${20 + Math.random() * 20}px`;
+                container.appendChild(heart);
+            }
+        }
+        
+        function createSparkles(container, count) {
+            for (let i = 0; i < count; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                sparkle.style.animationDelay = `${Math.random() * 2}s`;
+                container.appendChild(sparkle);
+            }
+        }
+        
+        function createStars(container, count) {
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'fairy-light';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                star.style.width = '3px';
+                star.style.height = '3px';
+                container.appendChild(star);
+            }
+        }
+        
+        function createPetals(container, count) {
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'heart';
+                petal.innerHTML = '🌸';
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.animation = `fall ${10 + Math.random() * 7}s linear infinite`;
+                petal.style.top = '-50px';
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(petal);
+            }
+        }
+        
+        function createFireworks(container, count) {
+            for (let i = 0; i < count; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = `${Math.random() * 100}%`;
+                firework.style.top = `${Math.random() * 100}%`;
+                firework.style.background = ['red', 'yellow', 'blue', 'green', 'white'][Math.floor(Math.random() * 5)];
+                container.appendChild(firework);
+                
+                setInterval(() => {
+                    firework.style.left = `${Math.random() * 100}%`;
+                    firework.style.top = `${Math.random() * 100}%`;
+                }, 2000 + Math.random() * 2000);
+            }
+        }
+        
+        function clearBackgroundElements() {
+            const containers = document.querySelectorAll('.page-container');
+            containers.forEach(container => {
+                const children = container.querySelectorAll('.balloon, .fairy-light, .heart, .sparkle, .firework');
+                children.forEach(child => child.remove());
+            });
+        }
+        
+        // Initialize first page background
+        createBackgroundElements(1);
+    </script>
+</body>
+</html>
